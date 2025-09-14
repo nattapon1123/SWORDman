@@ -1,0 +1,116 @@
+using UnityEngine;
+
+public class PlayerMoveControls : MonoBehaviour
+{
+    public float speed = 5f;
+    private int direction = 1;
+    public float jumpForce = 5f;
+    private bool isGrounded = false; 
+    private int jumpCount = 0;
+    public int maxJumps = 2;
+
+    private GatherInput gatherInput;
+    private new Rigidbody2D rigidbody2D;
+    private Animator animator;
+
+    public Transform groundCheck;
+    public float groundCheckRadius = 0.2f;
+    public LayerMask groundLayer;
+
+    void Start()
+    {
+        gatherInput = GetComponent<GatherInput>();
+        rigidbody2D = GetComponent<Rigidbody2D>();
+        animator = GetComponent<Animator>();
+    }
+
+    [System.Obsolete]
+    void Update()
+    {
+        CheckGround();
+        SetAnimatorValues();
+        Flip();
+        ApplyHorizontalMovement();  // ใช้เฉพาะตรงนี้
+        JumpPlayer();
+    }
+
+    [System.Obsolete]
+    private void ApplyHorizontalMovement()
+    {
+        float moveInput = gatherInput.valueX;
+        Vector2 velocity = rigidbody2D.velocity;
+
+        bool hitWallRight = false;
+        bool hitWallLeft = false;
+
+        // ตรวจสอบกำแพงด้านขวา
+        if (moveInput > 0)
+        {
+            RaycastHit2D hitRight = Physics2D.Raycast(transform.position, Vector2.right, 0.6f, groundLayer);
+            if (hitRight.collider != null)
+                hitWallRight = true;
+        }
+
+        // ตรวจสอบกำแพงด้านซ้าย
+        if (moveInput < 0)
+        {
+            RaycastHit2D hitLeft = Physics2D.Raycast(transform.position, Vector2.left, 0.6f, groundLayer);
+            if (hitLeft.collider != null)
+                hitWallLeft = true;
+        }
+
+        // ถ้าไม่แตะพื้น + ชนกำแพง → ตัดการเคลื่อนที่แนวนอน
+        if (!isGrounded && (hitWallRight || hitWallLeft))
+        {
+            velocity.x = 0;
+        }
+        else
+        {
+            velocity.x = moveInput * speed;
+        }
+
+        rigidbody2D.velocity = new Vector2(velocity.x, velocity.y);
+    }
+
+    [System.Obsolete]
+    private void SetAnimatorValues()
+    {
+        animator.SetFloat("speed", Mathf.Abs(rigidbody2D.velocity.x));
+        animator.SetFloat("vSpeed", rigidbody2D.velocity.y);
+        animator.SetBool("grornd", isGrounded);
+    }
+
+    private void CheckGround()
+    {
+        isGrounded = Physics2D.OverlapCircle(groundCheck.position, groundCheckRadius, groundLayer);
+
+        if (isGrounded)
+        {
+            jumpCount = 0; // รีเซ็ตจำนวนครั้งที่กระโดดเมื่อแตะพื้น
+        }
+    }
+
+    [System.Obsolete]
+    private void JumpPlayer()
+    {
+        if (gatherInput.jumpInput)
+        {
+            if (jumpCount < maxJumps)
+            {
+                rigidbody2D.velocity = new Vector2(rigidbody2D.velocity.x, jumpForce);
+                jumpCount++;
+            }
+            gatherInput.jumpInput = false; // รีเซ็ตทุกครั้ง
+        }
+    }
+
+    [System.Obsolete]
+    private void Flip()
+    {
+        if (gatherInput.valueX * direction < 0)
+        {
+            transform.localScale = new Vector3(-transform.localScale.x, 1, 1);
+            direction *= -1;
+        }
+    }
+}
