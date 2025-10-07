@@ -50,10 +50,12 @@
   <ItemGroup>
     <Compile Include="Assets\GatherInput.cs" />
     <Compile Include="Assets\PlayerHealthUI.cs" />
+    <Compile Include="Assets\Enemy.cs" />
     <Compile Include="Assets\Spikes.cs" />
     <Compile Include="Assets\PlayerMoveControls.cs" />
     <Compile Include="Assets\GameManager.cs" />
     <Compile Include="Assets\PlayerStats.cs" />
+    <Compile Include="Assets\EnemyRedDog.cs" />
     <Compile Include="Assets\Controls.cs" />
   </ItemGroup>
   <ItemGroup>

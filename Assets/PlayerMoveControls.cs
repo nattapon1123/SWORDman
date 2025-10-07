@@ -30,7 +30,7 @@ public class PlayerMoveControls : MonoBehaviour
         CheckGround();
         SetAnimatorValues();
         Flip();
-        ApplyHorizontalMovement();  // ใช้เฉพาะตรงนี้
+        ApplyHorizontalMovement();
         JumpPlayer();
     }
 
@@ -43,7 +43,6 @@ public class PlayerMoveControls : MonoBehaviour
         bool hitWallRight = false;
         bool hitWallLeft = false;
 
-        // ตรวจสอบกำแพงด้านขวา
         if (moveInput > 0)
         {
             RaycastHit2D hitRight = Physics2D.Raycast(transform.position, Vector2.right, 0.6f, groundLayer);
@@ -51,7 +50,6 @@ public class PlayerMoveControls : MonoBehaviour
                 hitWallRight = true;
         }
 
-        // ตรวจสอบกำแพงด้านซ้าย
         if (moveInput < 0)
         {
             RaycastHit2D hitLeft = Physics2D.Raycast(transform.position, Vector2.left, 0.6f, groundLayer);
@@ -59,7 +57,6 @@ public class PlayerMoveControls : MonoBehaviour
                 hitWallLeft = true;
         }
 
-        // ถ้าไม่แตะพื้น + ชนกำแพง → ตัดการเคลื่อนที่แนวนอน
         if (!isGrounded && (hitWallRight || hitWallLeft))
         {
             velocity.x = 0;
@@ -86,7 +83,7 @@ public class PlayerMoveControls : MonoBehaviour
 
         if (isGrounded)
         {
-            jumpCount = 0; // รีเซ็ตจำนวนครั้งที่กระโดดเมื่อแตะพื้น
+            jumpCount = 0;
         }
     }
 
@@ -100,7 +97,7 @@ public class PlayerMoveControls : MonoBehaviour
                 rigidbody2D.velocity = new Vector2(rigidbody2D.velocity.x, jumpForce);
                 jumpCount++;
             }
-            gatherInput.jumpInput = false; // รีเซ็ตทุกครั้ง
+            gatherInput.jumpInput = false;
         }
     }
 

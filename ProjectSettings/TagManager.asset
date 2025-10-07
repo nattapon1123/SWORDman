@@ -17,8 +17,8 @@ TagManager:
   - EnemyAttack
   - Ground
   - PlayerWeapon
-  - 
-  - 
+  - Enemy
+  - GroundCheck
   - 
   - 
   - 

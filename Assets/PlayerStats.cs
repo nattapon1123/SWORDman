@@ -7,7 +7,7 @@ public class PlayerStats : MonoBehaviour
     public float maxHealth = 100f;
     public float health;
 
-    public Slider healthBar; // ลาก Slider (Health Bar) มาวางใน Inspector
+    public Slider healthBar;
 
     private bool canTakeDamage = true;
 
@@ -17,7 +17,6 @@ public class PlayerStats : MonoBehaviour
 
         if (healthBar != null)
         {
-            // เซ็ตค่า Health Bar ให้สัมพันธ์กับค่า health จริง
             healthBar.minValue = 0f;
             healthBar.maxValue = 1f;
             healthBar.value = health / maxHealth;
@@ -30,7 +29,6 @@ public class PlayerStats : MonoBehaviour
 
         health -= damage;
 
-        // อัปเดต Health Bar
         if (healthBar != null)
         {
             healthBar.value = health / maxHealth;
@@ -38,15 +36,12 @@ public class PlayerStats : MonoBehaviour
 
         if (health <= 0)
         {
-            // ปิด Collider
             GetComponent<PolygonCollider2D>().enabled = false;
 
-            // ปิดการควบคุม
             GetComponentInParent<GatherInput>().DisableControls();
 
             Debug.Log("Player is dead");
 
-            // 🔥 เรียก Game Over ที่ GameManager
             if (GameManager.instance != null)
             {
                 GameManager.instance.GameOver();
